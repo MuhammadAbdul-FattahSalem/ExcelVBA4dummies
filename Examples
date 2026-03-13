@@ -1,0 +1,40 @@
+✅ 1. Show a Message Box
+
+Sub HelloWorld()
+    MsgBox "Hello, SheetCraft!"
+End Sub
+
+✅ 2. Auto‑fill a column with today’s date
+
+Sub FillTodayDate()
+    Dim lastRow As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row
+    Range("B2:B" & lastRow).Value = Date
+End Sub
+
+✅ 3. Loop through cells and highlight empty ones
+
+Sub HighlightEmpty()
+    Dim cell As Range
+    For Each cell In Range("A1:A100")
+        If cell.Value = "" Then
+            cell.Interior.Color = vbYellow
+        End If
+    Next cell
+End Sub
+
+✅ 4. Automatically sort a table
+
+
+Sub SortData()
+    Range("A1").CurrentRegion.Sort _
+        Key1:=Range("A1"), Order1:=xlAscending, Header:=xlYes
+End Sub
+
+✅ 5. Copy data from one sheet to another
+
+
+Sub CopyData()
+    Sheets("Sheet1").Range("A1:D100").Copy _
+        Destination:=Sheets("Sheet2").Range("A1")
+End Sub
